@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Augmented Feature Teams · Workshop v4</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+:root {
+  --ink: #18232F;
+  --navy: #1F3347;
+  --paper: #F8F7F4;
+  --mist: #ECEFF2;
+  --card: #FDFDFB;
+  --red: #C8102E;
+  --rose: #FBEBEE;
+  --body: #46525F;
+  --muted: #66727E;
+  --line: #D5DBE1;
+  --onDark: #F3F5F7;
+  --onDarkSoft: #BFCBD7;
+}
+body { font-family: 'Inter', Arial, sans-serif; color: var(--ink); }
+section {
+  box-sizing: border-box;
+  padding: 128px 128px 160px;
+  background: var(--paper);
+  display: flex;
+  flex-direction: column;
+  counter-increment: page;
+}
+section.alt { background: var(--mist); }
+section.dark { background: var(--navy); color: var(--onDark); }
+
+.bar { position: absolute; left: 0; top: 0; width: 1920px; height: 14px; background: var(--red); }
+
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 3px; text-transform: uppercase; color: var(--red); margin: 0 0 18px; }
+h1 { font-size: 112px; font-weight: 700; line-height: 1.02; letter-spacing: -2px; margin: 0; }
+h2 { font-size: 60px; font-weight: 700; line-height: 1.1; letter-spacing: -1px; margin: 0 0 18px; color: var(--ink); }
+section.dark h2 { color: var(--onDark); }
+.lede { font-size: 30px; line-height: 1.35; color: var(--body); margin: 0; }
+section.dark .lede { color: var(--onDarkSoft); }
+
+.take { margin-top: auto; font-size: 32px; font-weight: 700; line-height: 1.3; color: var(--red); border-left: 8px solid var(--red); padding: 6px 0 6px 28px; }
+.note { font-size: 24px; line-height: 1.35; color: var(--muted); margin: 14px 0 0; }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; box-sizing: border-box; display: flex; justify-content: space-between; border-top: 2px solid var(--line); padding-top: 14px; }
+.foot p { font-size: 24px; letter-spacing: 1px; color: var(--muted); margin: 0; }
+.foot .pg { color: var(--red); font-weight: 700; }
+.pg::after { content: counter(page); }
+section.dark .foot { border-top: 2px solid #3A4F64; }
+section.dark .foot p { color: var(--onDarkSoft); }
+
+/* card grids */
+.grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 32px; margin-top: 48px; }
+.grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 48px; }
+.grid4 { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 28px; margin-top: 48px; }
+.card { background: var(--card); border: 2px solid var(--line); border-top: 8px solid var(--navy); padding: 32px 34px 36px; display: flex; flex-direction: column; }
+.card.red { border-top: 8px solid var(--red); }
+.card.hl { background: var(--rose); border: 2px solid #F0C3CB; border-top: 8px solid var(--red); }
+.card h3 { font-size: 34px; font-weight: 700; line-height: 1.15; margin: 0 0 14px; color: var(--ink); }
+.card .txt { font-size: 27px; line-height: 1.4; color: var(--body); margin: 0; }
+.card .tag { font-size: 24px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin: 0 0 10px; }
+.card .tag.navy { color: var(--navy); }
+.card ul { margin: 0; padding-left: 30px; font-size: 27px; line-height: 1.4; color: var(--body); }
+.card li { margin-bottom: 10px; }
+
+/* tables */
+.tbl { width: 100%; font-size: 27px; color: var(--ink); margin-top: 40px; }
+.tbl.sm { font-size: 25px; }
+.tbl th, .tbl td { padding: 14px 20px; text-align: left; }
+.tbl tr.head { background: var(--navy); color: var(--onDark); }
+
+/* big numbers */
+.bign { font-size: 200px; font-weight: 700; line-height: 1; letter-spacing: -6px; margin: 0; color: var(--ink); }
+.bign.red { color: var(--red); }
+
+/* pills */
+.pills { display: flex; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
+.pill { font-size: 25px; font-weight: 600; color: var(--navy); background: var(--card); border: 2px solid var(--line); border-radius: 40px; padding: 10px 24px; margin: 0; }
+
+/* layered model */
+.layer { display: flex; align-items: center; padding: 22px 36px; gap: 32px; }
+.layer .lname { font-size: 26px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; margin: 0; width: 600px; flex: none; }
+.layer .ltext { font-size: 26px; line-height: 1.35; margin: 0; flex: 1; }
+.layer.l1 { background: var(--navy); color: var(--onDark); }
+.layer.l3 { background: #222B33; color: var(--onDark); }
+.layer.l1 .ltext, .layer.l3 .ltext { color: var(--onDarkSoft); }
+
+/* motion */
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.in { animation: rise 600ms ease-out both; animation-delay: calc(var(--i, 0) * 120ms); }
+
+section{position:relative;}
+
+html,body{margin:0;height:100%;background:#0E161E;overflow:hidden;}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;}
+#deck{position:relative;width:1920px;height:1080px;transform-origin:center center;flex:none;}
+#deck>section{position:absolute;inset:0;width:1920px;height:1080px;overflow:hidden;}
+#deck>section:not(.active){display:none;}
+section aside{display:none;}
+.tbl{border-collapse:collapse;}
+.tbl td,.tbl th{vertical-align:top;border-bottom:1px solid #D5DBE1;}
+.tbl tr.head th{border-bottom:none;}
+x-shape{display:block;flex:none;}
+x-shape[kind="arrow-right"]{clip-path:polygon(0 32%,58% 32%,58% 0,100% 50%,58% 100%,58% 68%,0 68%);}
+section .pgn{color:#C8102E;font-weight:700;}
+section.dark .pgn{color:#BFCBD7;}
+#bar{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);display:flex;gap:8px;align-items:center;
+  background:rgba(20,30,40,.82);color:#E8EDF2;font:14px/1 Inter,Arial,sans-serif;padding:8px 12px;border-radius:10px;
+  transition:opacity .3s;z-index:10;}
+#bar button{background:transparent;color:inherit;border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:6px 10px;
+  font:inherit;cursor:pointer;}
+#bar button:hover{background:rgba(255,255,255,.12);}
+#count{min-width:64px;text-align:center;}
+body.idle #bar{opacity:0;pointer-events:none;}
+#notes{position:fixed;right:16px;top:16px;width:min(460px,40vw);max-height:60vh;overflow:auto;background:rgba(20,30,40,.94);
+  color:#E8EDF2;font:16px/1.5 Inter,Arial,sans-serif;padding:16px 18px;border-radius:10px;display:none;z-index:11;}
+body.shownotes #notes{display:block;}
+#notes h4{margin:0 0 8px;font-size:12px;letter-spacing:2px;text-transform:uppercase;color:#F08A9B;}
+#help{position:fixed;left:16px;top:16px;background:rgba(20,30,40,.94);color:#E8EDF2;font:15px/1.7 Inter,Arial,sans-serif;
+  padding:14px 18px;border-radius:10px;display:none;z-index:11;}
+body.showhelp #help{display:block;}
+#progress{position:fixed;left:0;bottom:0;height:4px;background:#C8102E;transition:width .3s;z-index:9;}
+@media print{
+  @page{size:1920px 1080px;margin:0;}
+  html,body{overflow:visible;height:auto;background:none;}
+  #stage{position:static;display:block;}
+  #deck{transform:none!important;width:auto;height:auto;}
+  #deck>section{position:relative;display:flex!important;page-break-after:always;break-after:page;}
+  #bar,#notes,#help,#progress{display:none!important;}
+  .in{animation:none!important;}
+}
+
+</style>
+</head>
+<body>
+<div id="stage"><div id="deck">
+<section id="cover" class="dark" style="justify-content:center;">
+<div class="bar"></div>
+<p class="eyebrow in" style="--i:0;">GLBA IT · Operating-model workshop</p>
+<h1 class="in" style="--i:1;">Augmented<br>Feature Teams</h1>
+<p class="lede in" style="--i:2;font-size:40px;margin-top:28px;">From augmenting individuals to augmenting the delivery system.</p>
+<div class="in" style="--i:3;margin-top:72px;border-left:8px solid #C8102E;padding:4px 0 4px 32px;width:1300px;">
+<p style="font-size:40px;font-weight:600;line-height:1.3;margin:0;color:#F3F5F7;">We don’t need to become smaller teams tomorrow.<br>We need to start working differently today.</p>
+</div>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>Open with the central message. The ambition is unchanged: deliver more business change with flat CTB. What has changed is how we get there: we start with today’s teams and use AI productivity gains to build the capabilities the future model needs.</aside>
+</section>
+<section id="market">
+<div class="bar"></div>
+<p class="eyebrow">01 / Market direction</p>
+<h2>The industry is redesigning how software is delivered</h2>
+<p class="lede">Three signals point the same way: broader roles, integrated AI workflows and shared enablement.</p>
+<div class="grid3">
+<div class="card in" style="--i:0;"><p class="tag">Gartner</p><h3>Tiny Teams</h3><p class="txt">Small AI-augmented teams of 3–5 people, built on role compression, forward-deployed engineering and platform enablement.</p></div>
+<div class="card in" style="--i:1;"><p class="tag">McKinsey</p><h3>Agentic PDLC</h3><p class="txt">The leaders redesign workflows, roles, controls and change management. Tool adoption alone does not deliver the gain.</p></div>
+<div class="card in" style="--i:2;"><p class="tag">DBS</p><h3>Banking precedent</h3><p class="txt">AI and automation across development, deployment and operations. Reports more than 85% of regression testing automated.</p></div>
+</div>
+<p class="take">Direction, not a staffing benchmark. We adapt it to a regulated bank.</p>
+<p class="note">Sources: Gartner, Tiny Teams (2026); McKinsey, Beyond the copilot (Aug 2026); DBS Annual Report 2025, CIO statement.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>We had started exploring this direction before the Gartner Tiny Teams workshop; the Gartner material confirmed it. Our intent is our own Augmented Feature Team model for a banking environment, not a copy of Tiny Teams. The 3–5 figure is Gartner’s archetype, not our target.</aside>
+</section>
+<section id="foundations">
+<div class="bar"></div>
+<p class="eyebrow">02 / Our foundations</p>
+<h2>We have already invested in the building blocks</h2>
+<p class="lede">Adoption is real, but it sits in pockets inside the existing operating model.</p>
+<div class="grid3" style="gap:28px;">
+<div class="card in" style="--i:0;"><h3>AI for Developers</h3><p class="txt">GitHub Copilot adoption, training and developer acceleration.</p></div>
+<div class="card in" style="--i:1;"><h3>AI for Non-Developers</h3><p class="txt">BAs and other roles using AI in their daily work.</p></div>
+<div class="card in" style="--i:2;"><h3>Reusable AI skills</h3><p class="txt">Shared engineering skills that any team can apply.</p></div>
+<div class="card in" style="--i:3;"><h3>Application skills</h3><p class="txt">Context and skills for our own applications and business rules.</p></div>
+<div class="card in" style="--i:4;"><h3>AIDLC</h3><p class="txt">AI-enabled workflows across the delivery lifecycle.</p></div>
+<div class="card hl in" style="--i:5;"><h3>The missing piece</h3><p class="txt">A team-level framework that turns these into one delivery system.</p></div>
+</div>
+<p class="take">We are connecting existing investments, not launching another AI initiative.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>Recap what exists. Training coverage and maturity of each initiative to be confirmed before the workshop. The point: individual capability is growing, but no consistent team-level framework applies it end to end.</aside>
+</section>
+<section id="observe">
+<div class="bar"></div>
+<p class="eyebrow">03 / What we observe</p>
+<h2>Coding is accelerating. Delivery is not, yet.</h2>
+<p class="lede">Survey and team observations show the constraint moving upstream and downstream.</p>
+<div class="grid3" style="margin-top:44px;">
+<div class="card red in" style="--i:0;"><p class="tag">Upstream · slower</p><ul><li>Requirements and business understanding</li><li>Clarification and decisions</li><li>Impact analysis, SDP and Jira creation</li></ul></div>
+<div class="card in" style="--i:1;border-top:8px solid #2E7D6B;"><p class="tag navy">Engineering · faster</p><ul><li>Design and AI-assisted coding</li><li>Refactoring and unit tests</li><li>Documentation</li></ul></div>
+<div class="card red in" style="--i:2;"><p class="tag">Downstream · slower</p><ul><li>Manual regression testing</li><li>Limited test automation</li><li>Production issues and recurring operational work</li></ul></div>
+</div>
+<div style="display:flex;gap:48px;margin-top:auto;align-items:center;">
+<p style="font-size:64px;font-weight:700;color:#C8102E;margin:0;">75%</p>
+<p style="font-size:26px;line-height:1.35;color:#46525F;margin:0;width:500px;">of developers use most or all of their AI allowance</p>
+<p style="font-size:64px;font-weight:700;color:#C8102E;margin:0;">58%</p>
+<p style="font-size:26px;line-height:1.35;color:#46525F;margin:0;width:560px;">want application knowledge, business rules and impact analysis next</p>
+</div>
+<p class="note">Internal developer survey; sample size to confirm. Stage-level touch and wait times to be measured in the pilot baseline.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>Faster coding does not automatically mean faster delivery. Developers are telling us they want context, not just code generation. This is the case for optimizing the whole lifecycle, not just the build stage.</aside>
+</section>
+<section id="shift">
+<div class="bar"></div>
+<p class="eyebrow">04 / The opportunity</p>
+<h2>From AI in pockets to an AI-enabled delivery system</h2>
+<p class="lede">The difference is not another tool or training programme. It is how work is organized and governed.</p>
+<table class="tbl">
+<tr class="head"><th style="width:44%;">Today: AI inside the existing model</th><th>Proposed: Augmented Feature Team</th></tr>
+<tr><td>Individual tools and training</td><td>Repeatable, team-owned AI-enabled ADLC workflows</td></tr>
+<tr><td>Context supplied by each person</td><td>Shared, maintained application intelligence and skills</td></tr>
+<tr><td>Existing handoffs and role boundaries</td><td>Joint discovery, broader ownership, clear decision rights</td></tr>
+<tr><td>Spare capacity absorbed invisibly</td><td>Released capacity measured and deliberately reinvested</td></tr>
+<tr><td>Success measured by adoption</td><td>Success measured by delivery, stability and quality</td></tr>
+</table>
+<p class="take">We have been augmenting individuals. Now it is time to augment the delivery system.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>This answers “isn’t this what we already do?” The five differentiators: structured AI-enabled workflows, redesigned collaboration, progressive role evolution, shared engineering enablement, and deliberate reinvestment of released capacity.</aside>
+</section>
+<section id="ambition" class="alt">
+<div class="bar"></div>
+<p class="eyebrow">05 / Strategic ambition</p>
+<h2>Same CTB. More business change.</h2>
+<p class="lede">The goal is greater business delivery within a flat change budget, not fewer people.</p>
+<div style="display:flex;align-items:center;gap:64px;margin-top:56px;">
+<div class="in" style="--i:0;"><p class="bign">10</p><p style="font-size:30px;font-weight:600;color:#46525F;margin:8px 0 0;">projects today · flat CTB</p></div>
+<x-shape kind="arrow-right" style="background:#C8102E;width:160px;height:80px;"></x-shape>
+<div class="in" style="--i:1;"><p class="bign red">15</p><p style="font-size:30px;font-weight:600;color:#46525F;margin:8px 0 0;">projects tomorrow · same CTB</p></div>
+</div>
+<div class="grid3" style="margin-top:56px;">
+<div class="card"><h3>Not a headcount target</h3><p class="txt">Capacity is redirected to business change.</p></div>
+<div class="card"><h3>An illustration</h3><p class="txt">Not a validated productivity forecast.</p></div>
+<div class="card"><h3>Earned in stages</h3><p class="txt">Each step is unlocked by evidence.</p></div>
+</div>
+<p class="note">10 → 15 assumes comparable scope, complexity and full cost, including shared services and tooling.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>This is Keshava’s framing of the ambition. Be explicit that it is illustrative. The next slides show the destination, then the journey that earns it.</aside>
+</section>
+<section id="model">
+<div class="bar"></div>
+<p class="eyebrow">06 / Target model</p>
+<h2>Three layers, one accountable delivery system</h2>
+<div style="display:flex;flex-direction:column;gap:14px;margin-top:28px;margin-bottom:28px;">
+<div class="layer l1 in" style="--i:0;"><p class="lname">1 · Business &amp; product ownership</p><p class="ltext">Empowered, preferably local PO: priorities, decisions, acceptance</p></div>
+<div class="in" style="--i:1;background:#FDFDFB;border:2px solid #D5DBE1;padding:24px 36px 28px;">
+<p style="font-size:28px;font-weight:700;letter-spacing:1px;color:#C8102E;margin:0 0 18px;">2 · AUGMENTED FEATURE TEAM  |  A SMALL, HIGHLY CAPABLE CORE</p>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:20px;">
+<div style="background:#ECEFF2;padding:18px 22px;"><p style="font-size:27px;font-weight:700;margin:0 0 6px;">Business analysis</p><p style="font-size:24px;line-height:1.35;color:#46525F;margin:0;">Domain expertise and validation</p></div>
+<div style="background:#ECEFF2;padding:18px 22px;"><p style="font-size:27px;font-weight:700;margin:0 0 6px;">Functional tech lead</p><p style="font-size:24px;line-height:1.35;color:#46525F;margin:0;">Architecture and technical ownership</p></div>
+<div style="background:#ECEFF2;padding:18px 22px;"><p style="font-size:27px;font-weight:700;margin:0 0 6px;">Product engineers</p><p style="font-size:24px;line-height:1.35;color:#46525F;margin:0;">Build, test, deploy and operate</p></div>
+<div style="background:#ECEFF2;padding:18px 22px;"><p style="font-size:27px;font-weight:700;margin:0 0 6px;">AI agents &amp; skills</p><p style="font-size:24px;line-height:1.35;color:#46525F;margin:0;">Application intelligence, human-reviewed</p></div>
+</div>
+<p style="font-size:26px;font-weight:700;color:#C8102E;background:#FBEBEE;padding:12px 20px;margin:18px 0 0;">End-to-end application and quality ownership</p>
+</div>
+<div class="layer l3 in" style="--i:2;"><p class="lname">3 · Shared engineering enablement</p><p class="ltext">QE and test automation · SRE · AI platform and skills · Architecture, security and controls</p></div>
+</div>
+<p class="take">Centralize expertise, not accountability. Standardize principles, not structures.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>This is the long-term vision. Team size and mix are decided per application, on evidence; in the mature state we expect a small, highly capable core team (in the spirit of Gartner’s Tiny Teams), reached by redeploying unlocked capacity to other work, not by cutting it. BA and technical expertise stay distinct roles. Layer 3 capabilities can be embedded, pooled or shared depending on the application; MCM/DCM already uses centralized L1.</aside>
+</section>
+<section id="roles">
+<div class="bar"></div>
+<p class="eyebrow">07 / Role compression, our way</p>
+<h2>Fewer handoffs, broader capabilities, distinct expertise</h2>
+<p class="lede">We compress handoffs, not roles. BA and technical expertise stay distinct.</p>
+<table class="tbl" style="margin-top:36px;">
+<tr class="head"><th style="width:26%;">Today</th><th>Direction of evolution</th></tr>
+<tr><td>PO and BA</td><td>Empowered local PO and strong BA, with joint discovery alongside engineers</td></tr>
+<tr><td>Developers</td><td>Product engineers who join discovery and own build, test and operate</td></tr>
+<tr><td>Technical leadership</td><td>Functional technical leads, grown through mentoring and real ownership</td></tr>
+<tr><td>Testing</td><td>Quality owned by the team; automation treated as an engineering skill</td></tr>
+<tr><td>Production support</td><td>Embedded or centralized L1 by application; engineers own permanent fixes</td></tr>
+<tr><td>Forward-deployed engineers</td><td>Not a role we hire into today; a few engineers grow towards it</td></tr>
+</table>
+<p class="take">The open question: can we develop our own forward-deployed engineers?</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>Gartner’s role compression implies merging roles into fewer people. In our context, compression means reducing handoffs and broadening what each person can do, while keeping domain and engineering expertise distinct. FDE here means an engineer who works directly with the business on discovery and delivers end to end. No FDE profile is a prerequisite for the pilot.</aside>
+</section>
+<section id="quality">
+<div class="bar"></div>
+<p class="eyebrow">08 / Quality and production</p>
+<h2>Quality and operability stay with the feature team</h2>
+<p class="lede">No separate functional QA organization. Shared expertise supports the team, not replaces it.</p>
+<div class="grid2">
+<div class="card in" style="--i:0;"><p class="tag">Quality</p><h3>Owned in the team</h3><ul><li>BAs keep business validation</li><li>Developers own change-related tests</li><li>Released capacity builds regression suites</li><li>Shared frameworks and specialists if useful</li><li>Keeps the support → QA → BA → PO path</li></ul></div>
+<div class="card in" style="--i:1;"><p class="tag">Production</p><h3>Support fits the application</h3><ul><li>Embedded support where criticality needs it</li><li>Centralized L1 where it works, as in MCM/DCM</li><li>Team owns diagnosis and permanent fixes</li><li>Explicit escalation and backup coverage</li></ul></div>
+</div>
+<p class="take">Quality is a team responsibility. Test automation is an engineering capability.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>Earlier versions assumed a centralized QA pool. Stakeholder feedback (Julien) pointed out that previous central-QA attempts struggled, separated testers lose functional context, BAs may offload testing, and standalone testing roles narrow a valued career path. We now separate functional QA, which stays in the team, from automation enablement, which can be shared. A central QA team is not a prerequisite.</aside>
+</section>
+<section id="reality" class="alt">
+<div class="bar"></div>
+<p class="eyebrow">09 / Current reality</p>
+<h2>The target needs capabilities we are still building</h2>
+<div class="grid3" style="gap:28px;">
+<div class="card red in" style="--i:0;"><h3>FDE profiles</h3><p class="txt">Few today. Grow them through engineer participation in business discovery.</p></div>
+<div class="card red in" style="--i:1;"><h3>Functional tech leads</h3><p class="txt">Not yet in every team. Build through architecture mentoring and ownership.</p></div>
+<div class="card red in" style="--i:2;"><h3>Regression automation</h3><p class="txt">Limited coverage, high manual effort. Fund it from released capacity.</p></div>
+<div class="card red in" style="--i:3;"><h3>Application context</h3><p class="txt">Knowledge sits in people’s heads. Capture it as AI skills and context.</p></div>
+<div class="card red in" style="--i:4;"><h3>Empowered POs</h3><p class="txt">Emerging. Delegate decision rights, locally where possible.</p></div>
+<div class="card red in" style="--i:5;"><h3>Visible capacity</h3><p class="txt">Gains are absorbed silently today. Measure them and direct them.</p></div>
+</div>
+<p class="take">Their absence shouldn’t stop us starting. It should stop us imposing the mature structure too early.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>Be candid here: this slide is what makes the proposal credible. We do not have enough FDE profiles or functional technical leads to run the ideal model now. The journey that follows is designed to build them.</aside>
+</section>
+<section id="flywheel">
+<div class="bar"></div>
+<p class="eyebrow">10 / How we get there</p>
+<h2>The AI Capacity Flywheel</h2>
+<p class="lede">Protect CTB commitments. Reinvest the capacity we can evidence.</p>
+<div style="display:flex;gap:72px;align-items:center;margin-top:36px;">
+<div class="in" style="--i:0;position:relative;width:520px;height:520px;flex:none;">
+<svg aria-label="Four-step cycle: deliver, unlock, reinvest, reduce, repeating around an AI capacity dividend" width="520" height="520" viewBox="0 0 520 520">
+<path d="M130.7 94.5 A210 210 0 0 1 358.6 74.6" fill="none" stroke="#1F3347" stroke-width="48"/>
+<polygon points="376.4,41.0 405.9,108.9 340.7,108.1" fill="#1F3347"/>
+<path d="M425.5 130.7 A210 210 0 0 1 445.4 358.6" fill="none" stroke="#C8102E" stroke-width="48"/>
+<polygon points="479.0,376.4 411.1,405.9 411.9,340.7" fill="#C8102E"/>
+<path d="M389.3 425.5 A210 210 0 0 1 161.4 445.4" fill="none" stroke="#1F3347" stroke-width="48"/>
+<polygon points="143.6,479.0 114.1,411.1 179.3,411.9" fill="#1F3347"/>
+<path d="M94.5 389.3 A210 210 0 0 1 74.6 161.4" fill="none" stroke="#C8102E" stroke-width="48"/>
+<polygon points="41.0,143.6 108.9,114.1 108.1,179.3" fill="#C8102E"/>
+<circle cx="260" cy="260" r="150" fill="#ECEFF2"/>
+</svg>
+<p style="position:absolute;left:222px;top:30px;width:40px;text-align:center;font-size:30px;font-weight:700;color:#F3F5F7;margin:0;">1</p>
+<p style="position:absolute;left:449px;top:222px;width:40px;text-align:center;font-size:30px;font-weight:700;color:#F3F5F7;margin:0;">2</p>
+<p style="position:absolute;left:258px;top:450px;width:40px;text-align:center;font-size:30px;font-weight:700;color:#F3F5F7;margin:0;">3</p>
+<p style="position:absolute;left:31px;top:258px;width:40px;text-align:center;font-size:30px;font-weight:700;color:#F3F5F7;margin:0;">4</p>
+<p style="position:absolute;left:130px;top:196px;width:260px;text-align:center;font-size:38px;font-weight:700;line-height:1.15;color:#18232F;margin:0;">AI capacity dividend</p>
+</div>
+<div style="display:flex;flex-direction:column;gap:26px;flex:1;">
+<div class="in" style="--i:1;border-left:8px solid #1F3347;padding:4px 0 4px 26px;"><p style="font-size:32px;font-weight:700;margin:0 0 4px;">1 · Deliver CTB commitments</p><p style="font-size:27px;line-height:1.35;color:#46525F;margin:0;">Use AI-augmented ways of working while meeting planned milestones.</p></div>
+<div class="in" style="--i:2;border-left:8px solid #C8102E;padding:4px 0 4px 26px;"><p style="font-size:32px;font-weight:700;margin:0 0 4px;">2 · Unlock capacity</p><p style="font-size:27px;line-height:1.35;color:#46525F;margin:0;">Measure net capacity released across the lifecycle, after review and rework.</p></div>
+<div class="in" style="--i:3;border-left:8px solid #1F3347;padding:4px 0 4px 26px;"><p style="font-size:32px;font-weight:700;margin:0 0 4px;">3 · Reinvest in engineering maturity</p><p style="font-size:27px;line-height:1.35;color:#46525F;margin:0;">Problem management, regression automation, controls, AI skills and people.</p></div>
+<div class="in" style="--i:4;border-left:8px solid #C8102E;padding:4px 0 4px 26px;"><p style="font-size:32px;font-weight:700;margin:0 0 4px;">4 · Reduce recurring work</p><p style="font-size:27px;line-height:1.35;color:#46525F;margin:0;">Fewer incidents and less manual regression release more capacity. Repeat.</p></div>
+</div>
+</div>
+<p class="take">Use today’s productivity gains to build tomorrow’s delivery capabilities.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>This is the centre of the proposal. Agreed in principle with Fred: keep existing feature-team capacity, deliver committed CTB milestones, and deliberately reinvest any demonstrable capacity released. Capacity is evidenced, not assumed. The loop reinforces itself: stability and automation release more capacity for the next cycle.</aside>
+</section>
+<section id="dividends" class="alt">
+<div class="bar"></div>
+<p class="eyebrow">11 / What the flywheel pays back</p>
+<h2>Two dividends, in sequence</h2>
+<div style="display:flex;align-items:stretch;gap:28px;margin-top:40px;">
+<div class="card in" style="--i:0;flex:1;"><p class="tag navy">Near term · first cycles</p><h3>Engineering maturity</h3><p class="txt">More stable applications, automated regression, stronger controls and broader skills.</p></div>
+<div style="display:flex;align-items:center;"><x-shape kind="arrow-right" style="background:#C8102E;width:96px;height:48px;"></x-shape></div>
+<div class="card hl in" style="--i:1;flex:1;"><p class="tag">Medium to long term</p><h3>More business delivery</h3><p class="txt">Unlocked capacity redeployed to more projects within flat CTB: the 10 → 15 ambition.</p></div>
+</div>
+<p style="font-size:28px;font-weight:700;color:#18232F;margin:44px 0 0;">The engineering-maturity backlog</p>
+<div class="pills">
+<p class="pill">Permanent fixes for recurring incidents</p>
+<p class="pill">Existing bug remediation</p>
+<p class="pill">Application controls and operational risk</p>
+<p class="pill">Automated regression suites</p>
+<p class="pill">Application-specific AI skills</p>
+<p class="pill">Functional technical leaders</p>
+</div>
+<p class="take">Released capacity is evidenced, not assumed, and reinvested deliberately.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>The near-term dividend is visible to IT and operations first; the business dividend follows. Reinvestment runs for several months before any capacity is redeployed to other teams.</aside>
+</section>
+<section id="horizons">
+<div class="bar"></div>
+<p class="eyebrow">12 / Transformation journey</p>
+<h2>Augment. Strengthen. Transform.</h2>
+<p class="lede">The flywheel turns throughout. Each horizon starts only when evidence supports it.</p>
+<div style="display:flex;align-items:stretch;gap:20px;margin-top:48px;">
+<div class="card in" style="--i:0;flex:1;"><p class="tag navy">Horizon 1</p><h3>Augment</h3><p class="txt" style="margin-bottom:24px;">Apply a structured AI-enabled ADLC in existing teams. Protect CTB. Baseline and find released capacity.</p><p class="txt" style="margin-top:auto;padding-top:20px;border-top:2px solid #D5DBE1;font-weight:600;color:#1F3347;">Team size: unchanged</p></div>
+<div style="display:flex;align-items:center;"><x-shape kind="arrow-right" style="background:#C8102E;width:64px;height:32px;"></x-shape></div>
+<div class="card in" style="--i:1;flex:1;"><p class="tag navy">Horizon 2</p><h3>Strengthen</h3><p class="txt" style="margin-bottom:24px;">Reinvest in regression automation, stability, controls, AI skills and people development.</p><p class="txt" style="margin-top:auto;padding-top:20px;border-top:2px solid #D5DBE1;font-weight:600;color:#1F3347;">Team size: unchanged</p></div>
+<div style="display:flex;align-items:center;"><x-shape kind="arrow-right" style="background:#C8102E;width:64px;height:32px;"></x-shape></div>
+<div class="card red in" style="--i:2;flex:1;"><p class="tag">Horizon 3</p><h3>Transform</h3><p class="txt" style="margin-bottom:24px;">Redeploy unlocked capacity to other teams and new business change. Teams converge on a small, highly capable core.</p><p class="txt" style="margin-top:auto;padding-top:20px;border-top:2px solid #D5DBE1;font-weight:600;color:#C8102E;">Capacity redeployed</p></div>
+</div>
+<p class="note" style="margin-top:28px;">Gates between horizons: delivery, quality, controls, resilience, sustainable workload and total cost.</p>
+<p class="take">Tiny teams are where we arrive by redeploying capacity, not where we start by cutting it.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>Ambitious in destination, pragmatic in transition. Horizons 1 and 2: same team size, deliver CTB with less effort, and reinvest the unlocked capacity for several months in automation, fixing existing application issues and skills. Horizon 3: once maturity is established, the unlocked capacity is redeployed to other teams and additional projects. That is how teams naturally reach the tiny-team shape, and how we deliver more change with flat CTB. Each redeployment needs its own evidence and approval.</aside>
+</section>
+<section id="pilot">
+<div class="bar"></div>
+<p class="eyebrow">13 / Pilot</p>
+<h2>Start with two existing teams, not greenfield</h2>
+<p class="lede">Both pilots will have a local PO. Proximity speeds up requirement discovery.</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:48px;">
+<div style="display:flex;flex-direction:column;gap:16px;">
+<div class="card hl in" style="--i:0;padding:22px 30px 26px;"><h3 style="margin-bottom:8px;">Pilot 1 · MCM/DCM</h3><p class="txt">Rich context, large team, local PO expected</p></div>
+<div class="card hl in" style="--i:1;padding:22px 30px 26px;"><h3 style="margin-bottom:8px;">Pilot 2 · MOP</h3><p class="txt">Local PO in close proximity to the team</p></div>
+<div class="card in" style="--i:2;padding:22px 30px 26px;border-top:8px solid #66727E;"><h3 style="margin-bottom:8px;">Pilot 3 · Your nomination</h3><p class="txt">Strong ownership and access to its PO</p></div>
+</div>
+<div class="card in" style="--i:3;"><p class="tag navy">Each pilot will</p><ul><li>Retain existing staffing</li><li>Protect committed CTB milestones</li><li>Apply a structured AI-enabled ADLC</li><li>Run an explicit engineering-maturity backlog</li><li>Measure and reinvest released capacity</li><li>Grow functional technical leadership</li><li>Maintain quality, controls and resilience</li></ul></div>
+</div>
+<p class="take">More than “use AI and fix tech debt when there’s time”.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>The pilot is more than encouraging teams to use AI and fix technical debt when they have spare time. The structured framework, redesigned collaboration, explicit capability development and the capacity-reinvestment mechanism are what make it different. Why these two: both MCM/DCM and MOP will have a local PO. Close proximity to the PO helps the team adopt the tiny-team way of working, especially for requirement discovery, clarification and fast decisions. Existing applications also represent the GLBA IT landscape, so the evidence will travel.</aside>
+</section>
+<section id="measures" class="alt">
+<div class="bar"></div>
+<p class="eyebrow">14 / Evidence</p>
+<h2>How we will judge the pilot</h2>
+<p class="lede">Baseline first. Agree thresholds before evaluating. Compare like-for-like work.</p>
+<div class="grid4">
+<div class="card in" style="--i:0;"><h3>Delivery</h3><p class="txt">Committed milestones met, lead time and accepted change.</p></div>
+<div class="card red in" style="--i:1;"><h3>Capacity</h3><p class="txt">Net capacity released, after review and rework, and where it was reinvested.</p></div>
+<div class="card in" style="--i:2;"><h3>Stability</h3><p class="txt">Repeat incidents, escaped defects, manual regression effort and automated coverage.</p></div>
+<div class="card in" style="--i:3;"><h3>Controls and people</h3><p class="txt">Approvals and traceability intact, no sustained overtime, skills growing.</p></div>
+</div>
+<div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:28px;margin-top:40px;">
+<div style="border-top:4px solid #1F3347;padding-top:16px;"><p style="font-size:24px;font-weight:700;letter-spacing:2px;color:#C8102E;margin:0 0 6px;">01 · BASELINE</p><p style="font-size:27px;line-height:1.35;color:#46525F;margin:0;">Measure comparable work before changing anything.</p></div>
+<div style="border-top:4px solid #1F3347;padding-top:16px;"><p style="font-size:24px;font-weight:700;letter-spacing:2px;color:#C8102E;margin:0 0 6px;">02 · RUN</p><p style="font-size:27px;line-height:1.35;color:#46525F;margin:0;">Track capacity released and where it is reinvested.</p></div>
+<div style="border-top:4px solid #1F3347;padding-top:16px;"><p style="font-size:24px;font-weight:700;letter-spacing:2px;color:#C8102E;margin:0 0 6px;">03 · REVIEW</p><p style="font-size:27px;line-height:1.35;color:#46525F;margin:0;">Continue, adapt or stop on evidence.</p></div>
+</div>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>Distinguish observed effort from estimates. Count all effort needed to deliver and operate a change, including AI review and rework and any shared-service help. Where possible, separate AI effects from the effects of automation, stabilization and faster product decisions.</aside>
+</section>
+<section id="asks" class="dark">
+<div class="bar"></div>
+<p class="eyebrow">15 / Today’s decisions</p>
+<h2>Let’s be first movers</h2>
+<p class="lede">Shape the next generation of feature teams rather than wait for it to be defined for us.</p>
+<div class="grid3" style="margin-top:52px;">
+<div class="in" style="--i:0;border-top:6px solid #C8102E;padding-top:24px;"><p style="font-size:64px;font-weight:700;color:#C8102E;margin:0 0 8px;">01</p><p style="font-size:34px;font-weight:700;margin:0 0 12px;color:#F3F5F7;">Endorse the approach</p><p style="font-size:27px;line-height:1.4;color:#BFCBD7;margin:0;">Flywheel-led pilots starting as soon as practical, CTB milestones protected.</p></div>
+<div class="in" style="--i:1;border-top:6px solid #C8102E;padding-top:24px;"><p style="font-size:64px;font-weight:700;color:#C8102E;margin:0 0 8px;">02</p><p style="font-size:34px;font-weight:700;margin:0 0 12px;color:#F3F5F7;">Confirm the pioneers</p><p style="font-size:27px;line-height:1.4;color:#BFCBD7;margin:0;">MCM/DCM and MOP, plus one more nominated team.</p></div>
+<div class="in" style="--i:2;border-top:6px solid #C8102E;padding-top:24px;"><p style="font-size:64px;font-weight:700;color:#C8102E;margin:0 0 8px;">03</p><p style="font-size:34px;font-weight:700;margin:0 0 12px;color:#F3F5F7;">Agree the enablers</p><p style="font-size:27px;line-height:1.4;color:#BFCBD7;margin:0;">Business and technical sponsors, baseline and evaluation criteria.</p></div>
+</div>
+<p style="margin-top:auto;font-size:40px;font-weight:600;line-height:1.3;color:#F3F5F7;border-left:8px solid #C8102E;padding:4px 0 4px 32px;">We don’t need to become smaller teams tomorrow.<br>We need to start working differently today.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+<aside>Close on the three decisions and the central message. First-mover framing: we design our own model now, rather than adopt one later.</aside>
+</section>
+<section id="obj1" class="alt">
+<div class="bar"></div>
+<p class="eyebrow">Appendix A / Anticipated questions (1 of 2)</p>
+<h2>Strategy and capacity</h2>
+<table class="tbl sm" style="margin-top:32px;">
+<tr class="head"><th style="width:34%;">Question</th><th>Response</th></tr>
+<tr><td>Is this headcount reduction by another name?</td><td>No. Pilots keep current staffing. Unlocked capacity is redeployed to more business change at flat CTB, and only once maturity is proven.</td></tr>
+<tr><td>We already have Copilot, AIDLC and AI skills. What is new?</td><td>Those augment individuals. This changes the team’s workflow, collaboration and decision rights, and deliberately reinvests the capacity released.</td></tr>
+<tr><td>Why reinvest capacity instead of taking on more projects now?</td><td>Early gains are unproven and fragile. Stability and automation make them durable and compounding; more projects is the second dividend.</td></tr>
+<tr><td>How do we know capacity is real, not claimed?</td><td>Baseline comparable work, count review and rework, separate observed from estimated effort, and set thresholds before evaluating.</td></tr>
+<tr><td>Won’t reinvestment become “fix debt when there’s time”?</td><td>No. An explicit maturity backlog, prioritized with the PO, with allocated capacity and tracked outcomes.</td></tr>
+<tr><td>Will CTB milestones slip while teams adapt?</td><td>Milestones are protected by design. If they come under risk, we adapt or stop the pilot.</td></tr>
+</table>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+</section>
+<section id="obj2" class="alt">
+<div class="bar"></div>
+<p class="eyebrow">Appendix A / Anticipated questions (2 of 2)</p>
+<h2>Roles, quality and risk</h2>
+<table class="tbl sm" style="margin-top:32px;">
+<tr class="head"><th style="width:34%;">Question</th><th>Response</th></tr>
+<tr><td>Why pilot on existing applications, not greenfield?</td><td>Existing applications carry our real constraints: legacy context, regression load and production issues. Evidence from them will travel.</td></tr>
+<tr><td>Without a central QA team, who builds automation?</td><td>The feature team, using released capacity, with shared frameworks and specialist help where useful. BAs keep business validation.</td></tr>
+<tr><td>We don’t have FDEs or functional tech leads.</td><td>Agreed. They are not prerequisites. Pilots grow them through discovery participation, pairing and architecture mentoring.</td></tr>
+<tr><td>Is AI-generated work safe in a regulated bank?</td><td>Approved tools, human review, traceability and separation of duties stay unchanged. Accountability stays with people.</td></tr>
+<tr><td>Will broader roles threaten BA, testing and support careers?</td><td>BA and technical expertise stay distinct. We broaden skills and keep the support → QA → BA → PO pathway.</td></tr>
+<tr><td>Gartner points to 3–5 person teams. Why not go there now?</td><td>The capabilities aren’t in place yet, and shrinking first would hurt resilience. Team shape follows evidence.</td></tr>
+</table>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+</section>
+<section id="risks">
+<div class="bar"></div>
+<p class="eyebrow">Appendix B / Risks and controls</p>
+<h2>Safeguards for a regulated delivery environment</h2>
+<table class="tbl sm" style="margin-top:32px;">
+<tr class="head"><th style="width:32%;">Risk</th><th>Control or progression gate</th></tr>
+<tr><td>Capacity absorbed silently</td><td>Measured baseline; explicit maturity backlog; reinvestment reported each cycle</td></tr>
+<tr><td>CTB milestone slippage</td><td>Milestones protected; adapt-or-stop trigger agreed upfront</td></tr>
+<tr><td>PO or BA overload</td><td>Roles stay distinct; measure peak demand; delegated decision authority</td></tr>
+<tr><td>Key-person dependency</td><td>Shared architecture support, pairing, decision records, backup coverage</td></tr>
+<tr><td>AI review burden and security</td><td>Approved agents, least privilege, human review, traceability</td></tr>
+<tr><td>Career pipeline narrows</td><td>Mentoring, rotations and preserved progression paths</td></tr>
+<tr><td>Premature redeployment</td><td>Redeploy only after maturity gates are met, with separate approval</td></tr>
+</table>
+<p class="take">Human accountability, independent controls and resilience are non-negotiable.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+</section>
+<section id="dcm">
+<div class="bar"></div>
+<p class="eyebrow">Appendix C / Pilot baseline</p>
+<h2>MCM/DCM feature team: known inputs</h2>
+<p class="lede">No staffing change is assumed for pilot entry.</p>
+<table class="tbl sm" style="margin-top:32px;">
+<tr class="head"><th style="width:22%;">Capability</th><th style="width:34%;">Current input</th><th>Pilot focus</th></tr>
+<tr><td>Development</td><td>6 developers</td><td>Grow functional technical leadership and product-engineering breadth</td></tr>
+<tr><td>BA and PO</td><td>2 BAs; onshore PO ~30%</td><td>One BA expected to become local PO; keep a strong BA distinct</td></tr>
+<tr><td>Support</td><td>1 dedicated support; centralized L1</td><td>Confirm L1/L2/L3 split; engineers own permanent fixes</td></tr>
+<tr><td>Test automation</td><td>Coverage to confirm</td><td>Priority regression automation funded from released capacity</td></tr>
+<tr><td>Core team</td><td>9 dedicated IT people</td><td>Unchanged during the pilot</td></tr>
+</table>
+<p class="note">Source: proposal v0.3, section 7, and later clarification on centralized L1. A MOP baseline will be added in the same format.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+</section>
+<section id="sources">
+<div class="bar"></div>
+<p class="eyebrow">Appendix D / References</p>
+<h2>Evidence base and open inputs</h2>
+<div class="grid2">
+<div class="card"><p class="tag navy">External references</p><ul><li>Gartner, Tiny Teams: How AI Enables Smaller Teams With Outsized Productivity (2026)</li><li>McKinsey, Beyond the copilot: Scaling the agentic PDLC (Aug 2026)</li><li>DBS Annual Report 2025, CIO statement</li><li>Team Topologies, core team types</li></ul></div>
+<div class="card red"><p class="tag">Open inputs</p><ul><li>Developer survey sample size and full results</li><li>Training and initiative coverage</li><li>MOP team baseline and support model</li><li>MCM/DCM support split and local PO authority</li><li>Stage-level lead times and regression baseline</li></ul></div>
+</div>
+<p class="note" style="margin-top:auto;">Internal sources: Augmented Feature Teams proposal v0.3; Tribe Workshop v2.0 and v3; stakeholder discussions with Keshava, Fred and Julien.</p>
+<div class="foot"><p>AUGMENTED FEATURE TEAMS / WORKSHOP DRAFT v4</p><p class="pg"></p></div>
+</section>
+</div></div>
+<div id="progress"></div>
+<div id="bar">
+<button id="prev" aria-label="Previous slide">&#8592;</button>
+<span id="count"></span>
+<button id="next" aria-label="Next slide">&#8594;</button>
+<button id="full" title="Fullscreen (F)">Present</button>
+<button id="notesBtn" title="Speaker notes (N)">Notes</button>
+<button id="helpBtn" title="Shortcuts (?)">?</button>
+</div>
+<div id="notes"><h4>Speaker notes</h4><div id="notesText"></div></div>
+<div id="help"><b>Shortcuts</b><br>&#8594; / Space: next &nbsp; &#8592;: previous<br>Home / End: first / last<br>F or P: present (fullscreen)<br>N: speaker notes &nbsp; Esc: close panels<br>Print to PDF: one slide per page</div>
+<script>
+(function(){
+  var deck=document.getElementById('deck');
+  var slides=[].slice.call(deck.children).filter(function(n){return n.tagName==='SECTION';});
+  var n=slides.length, i=0, count=document.getElementById('count'), notes=document.getElementById('notesText'),
+      prog=document.getElementById('progress');
+  function fit(){
+    var s=Math.min(window.innerWidth/1920, window.innerHeight/1080);
+    deck.style.transform='scale('+s+')';
+  }
+  function show(k, push){
+    i=Math.max(0,Math.min(n-1,k));
+    slides.forEach(function(s,j){s.classList.toggle('active',j===i);});
+    count.textContent=(i+1)+' / '+n;
+    var a=slides[i].querySelector('aside');
+    notes.textContent=a?a.textContent.trim():'No notes for this slide.';
+    prog.style.width=((i+1)/n*100)+'%';
+    if(push!==false) history.replaceState(null,'','#'+(i+1));
+  }
+  function fromHash(){var h=parseInt((location.hash||'').slice(1),10); show(isNaN(h)?0:h-1,false);}
+  function fs(){
+    if(!document.fullscreenElement){(document.documentElement.requestFullscreen||function(){}).call(document.documentElement);}
+    else{document.exitFullscreen();}
+  }
+  document.addEventListener('keydown',function(e){
+    if(e.metaKey||e.ctrlKey||e.altKey) return;
+    var k=e.key;
+    if(k==='ArrowRight'||k==='ArrowDown'||k==='PageDown'||k===' '||k==='Enter'){show(i+1);e.preventDefault();}
+    else if(k==='ArrowLeft'||k==='ArrowUp'||k==='PageUp'||k==='Backspace'){show(i-1);e.preventDefault();}
+    else if(k==='Home'){show(0);}
+    else if(k==='End'){show(n-1);}
+    else if(k==='f'||k==='F'||k==='p'||k==='P'){fs();}
+    else if(k==='n'||k==='N'){document.body.classList.toggle('shownotes');}
+    else if(k==='?'||k==='h'||k==='H'){document.body.classList.toggle('showhelp');}
+    else if(k==='Escape'){document.body.classList.remove('showhelp','shownotes');}
+  });
+  document.getElementById('prev').onclick=function(){show(i-1);};
+  document.getElementById('next').onclick=function(){show(i+1);};
+  document.getElementById('full').onclick=fs;
+  document.getElementById('notesBtn').onclick=function(){document.body.classList.toggle('shownotes');};
+  document.getElementById('helpBtn').onclick=function(){document.body.classList.toggle('showhelp');};
+  var sx=null;
+  document.addEventListener('touchstart',function(e){sx=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',function(e){if(sx===null)return;var dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>40)show(i+(dx<0?1:-1));sx=null;});
+  var t; function wake(){document.body.classList.remove('idle');clearTimeout(t);t=setTimeout(function(){document.body.classList.add('idle');},2500);}
+  document.addEventListener('mousemove',wake); wake();
+  window.addEventListener('resize',fit); window.addEventListener('hashchange',fromHash);
+  slides.forEach(function(s,j){var p=s.querySelector('.pg');if(p){p.classList.remove('pg');p.classList.add('pgn');p.textContent=String(j+1).padStart(2,'0');}});
+  fit(); fromHash();
+})();
+</script>
+</body>
+</html>
